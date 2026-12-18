@@ -27,7 +27,7 @@ export function InputPanel({ input, setInput, onGenerate, onClear, onSample, isL
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-white flex items-center gap-2">
           <FileText size={18} className="text-cyan-400" />
-          Request Details
+          Your instructions
         </h3>
         <button
           onClick={onSample}
@@ -46,7 +46,7 @@ export function InputPanel({ input, setInput, onGenerate, onClear, onSample, isL
           disabled={isLoading}
         />
         <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-          <span>For best results, copy and paste your own descriptions directly.</span>
+          <span>Tip: paste your own taxon descriptions for the most tailored key.</span>
           <button
             onClick={handlePaste}
             disabled={isLoading}

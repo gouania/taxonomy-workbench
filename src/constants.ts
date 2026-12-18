@@ -198,7 +198,17 @@ export const CHARACTER_GROUPS = [
 ];
 
 export const APP_NAME = "Taxonomy Workbench Beta";
-export const GEMINI_MODEL = "gemini-4-hydrogen";
+export const GEMINI_MODEL = "gemini-helium";
+export function formatModelDisplayName(modelId: string = GEMINI_MODEL): string {
+  const cleaned = modelId.trim().replace(/^models\//i, '');
+  if (!cleaned) return 'Gemini';
+  return cleaned
+    .split('-')
+    .filter(Boolean)
+    .map((part) => (/^[a-z]/i.test(part) ? part[0].toUpperCase() + part.slice(1) : part))
+    .join(' ');
+}
+export const GEMINI_MODEL_DISPLAY_NAME = formatModelDisplayName(GEMINI_MODEL);
 export const GEMINI_THINKING_LEVEL = "MEDIUM";
 export const PROMPT_SCHEMA_VERSION = "v1";
 export const MODEL_CACHE_TAG = `${GEMINI_MODEL}_${GEMINI_THINKING_LEVEL}`;
@@ -226,6 +236,7 @@ Style & Tone for Botanical Identification Manuals:
   * Present diagnostic morphology clearly in logical sequence: habit, leaves, inflorescences, flowers, fruit.
   * When using specialized technical terms (e.g., hysteranthous, moniliform, didynamous), pair them naturally with the observable physical character state so the practical meaning is clear in the field.
   * Use active, direct phrasing ("native to", "characterized by", "produces", "dies back before flowering") with clean, readable syntax.
+  * Natural, Direct Openings: Open introductions directly with the taxon, plant group, or region—never with stiff meta-commentary (avoid "This guide provides a comprehensive treatment of...", "In the regional context of...", or "This overview summarizes...").
 
 When generating dichotomous keys:
 - Maintain couplet parallelism: both leads in a couplet should contrast corresponding characters in the same sequence.

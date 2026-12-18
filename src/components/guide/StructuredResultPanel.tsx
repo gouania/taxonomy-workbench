@@ -194,9 +194,9 @@ export function StructuredResultPanel({
         <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-6">
           <ListTree size={32} className="text-slate-600" />
         </div>
-        <h3 className="text-xl font-semibold text-white mb-2">Ready to Build Key</h3>
+        <h3 className="text-xl font-semibold text-white mb-2">Ready to build a guide</h3>
         <p className="text-slate-400 max-w-md">
-          Enter a Taxon and Locality to generate a regional dichotomous key and diagnostic identification guide.
+          Enter a plant group and place on the left to build a regional key and species profiles.
         </p>
       </div>
     );
@@ -207,9 +207,9 @@ export function StructuredResultPanel({
       <TaskProgressCard
         title="Building your guide…"
         stages={[
-          'Checking regional flora scope and accepted names…',
-          'Drafting diagnostic taxon profiles and parallel dichotomous key couplets…',
-          'Validating key graph reachability and assembling field documentation…',
+          'Checking regional species and accepted names',
+          'Writing species profiles and dichotomous key',
+          'Checking key links and field notes',
         ]}
         onCancel={onCancel}
         testId="guide-builder-loading"
@@ -258,7 +258,7 @@ export function StructuredResultPanel({
         next.delete(sciName);
       } else {
         if (next.size >= 4) {
-          setSelectionLimitNotice('You can compare a maximum of 4 taxa at once for a clear, readable matrix.');
+          setSelectionLimitNotice('Select up to 4 taxa to compare side by side.');
           return prev;
         }
         next.add(sciName);
@@ -466,7 +466,7 @@ export function StructuredResultPanel({
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                   : 'bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-700'
               }`}
-              title="Saves in this browser only — does not sync across devices"
+              title="Saved in this browser only"
             >
               <Bookmark size={13} />
               <span>{saveSuccessMsg ? 'Saved on this device' : 'Save on this device'}</span>
@@ -525,7 +525,7 @@ export function StructuredResultPanel({
               onClick={() => setShowOverviewDetails(!showOverviewDetails)}
               className="text-slate-400 hover:text-cyan-300 text-xs font-medium flex items-center gap-1 transition-colors"
             >
-              <span>{showOverviewDetails ? 'Collapse Overview' : 'Read Botanical Overview & Setting'}</span>
+              <span>{showOverviewDetails ? 'Hide overview' : 'Read botanical overview'}</span>
               {showOverviewDetails ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
           </div>
@@ -633,7 +633,7 @@ export function StructuredResultPanel({
                 onClick={() => setActiveSection('key')}
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 text-xs font-semibold transition-colors shadow-sm self-start sm:self-auto cursor-pointer"
               >
-                <span>Start Identification Key</span>
+                <span>Open Identification Key</span>
                 <ArrowRight size={13} />
               </button>
             </div>
@@ -779,7 +779,7 @@ export function StructuredResultPanel({
           className={activeSection === 'key' ? 'block space-y-4 animate-in fade-in duration-200' : 'hidden'}
         >
           <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-            <span>Interactive Dichotomous Key resolving all {profiles.length} taxa in this guide.</span>
+            <span>Dichotomous key covering all {profiles.length} taxa in this guide.</span>
             <div className="flex items-center gap-3">
               {provenance && (provenance.retrievedSources.length > 0 || (guide.recommended_literature?.length || 0) > 0) && (
                 <button
@@ -807,7 +807,7 @@ export function StructuredResultPanel({
             >
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-purple-200 uppercase tracking-wider text-[11px]">
-                  Supporting References (your key step above stays preserved)
+                  Supporting references (your place in the key won’t be lost)
                 </span>
                 <button
                   type="button"

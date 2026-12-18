@@ -164,7 +164,7 @@ export function QuizModule({
         scopeType: initialPlace.scopeType,
       });
       setPlaceFilterNotice(
-        `iNaturalist place filter applied (${initialPlace.providerPlaceName || initialPlace.displayName}).`
+        `Filtering observations to ${initialPlace.providerPlaceName || initialPlace.displayName}.`
       );
       return;
     }
@@ -217,7 +217,7 @@ export function QuizModule({
             lng: top.longitude,
             scopeType: updatedPlaceRef.scopeType,
           });
-          setPlaceFilterNotice(`Resolved and applied iNaturalist boundary: ${top.display_name || top.name}.`);
+          setPlaceFilterNotice(`Filtering observations to ${top.display_name || top.name}.`);
         } else if (initialPlace?.coordinates) {
           setSelectedPlace({
             kind: 'point',
@@ -428,7 +428,7 @@ export function QuizModule({
       if (isAbortError(error)) return;
       console.error(error);
       if (quizAbortRef.current === controller) {
-        setErrorText(error.message || 'Failed to generate quiz question and distractors.');
+        setErrorText(error.message || 'Couldn’t load the next quiz question. Please try again.');
         setStatus('setup');
       }
     }
@@ -478,7 +478,7 @@ export function QuizModule({
         }
       } catch (e) {
         if (!isAbortError(e) && !controller.signal.aborted) {
-          setFeedbackText('Unable to generate custom feedback comparing these two species.');
+          setFeedbackText('Couldn’t load comparison notes for these two species.');
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -549,7 +549,7 @@ export function QuizModule({
             <div className="bg-rose-950/30 border border-rose-900/50 rounded-2xl p-4 flex gap-3 items-start text-rose-300">
               <AlertCircle className="shrink-0 text-rose-400 mt-0.5" size={18} />
               <div>
-                <div className="font-semibold text-white">Quiz Loading Error</div>
+                <div className="font-semibold text-white">Couldn’t load quiz</div>
                 <div className="text-sm">{errorText}</div>
               </div>
             </div>
@@ -574,8 +574,8 @@ export function QuizModule({
           <InfoCard className="bg-slate-900/60 border-fuchsia-900/30">
             <h3 className="text-lg font-semibold text-white mb-4">Select a Target Group</h3>
             <p className="text-slate-400 mb-6 text-sm leading-relaxed">
-              Enter a Family, Genus, or broad botanical category (e.g., <code className="text-fuchsia-300">Asteraceae</code>, <code className="text-fuchsia-300">Quercus</code>, <code className="text-fuchsia-300">Pinaceae</code>). 
-              Real field photos are pulled from iNaturalist, and Gemini generates custom options and questions to test diagnostic skills.
+              Enter a family, genus, or broader group (e.g., <code className="text-fuchsia-300">Asteraceae</code>, <code className="text-fuchsia-300">Quercus</code>, <code className="text-fuchsia-300">Pinaceae</code>).
+              Uses Research Grade photos from iNaturalist with look-alike choices and short notes on how to tell them apart.
             </p>
             
             <div className="flex flex-wrap gap-2 mb-4">
@@ -606,7 +606,7 @@ export function QuizModule({
             {isResolvingPlace && (
               <div className="mt-3 flex items-center gap-2 text-xs text-cyan-300">
                 <Loader2 size={14} className="animate-spin" />
-                <span>Resolving iNaturalist geographic filter before starting…</span>
+                <span>Checking location on iNaturalist…</span>
               </div>
             )}
 
@@ -616,7 +616,7 @@ export function QuizModule({
                 <h4 className="text-sm font-semibold text-slate-200">Geographic Filter</h4>
               </div>
               <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-                Narrow observations to an iNaturalist boundary or 35 km point sample to practise localized field identification.
+                Limit photos to a specific region or nearby 35 km area.
               </p>
 
               {/* Quick Preset Pills */}
@@ -696,7 +696,7 @@ export function QuizModule({
                           });
                           setPlaceResults([]);
                           setPlaceQuery('');
-                          setPlaceFilterNotice(`Resolved and applied iNaturalist boundary: ${p.name}.`);
+                          setPlaceFilterNotice(`Filtering observations to ${p.name}.`);
                           setPlaceResolutionError(null);
                         }}
                         className="w-full p-2.5 text-left text-xs text-slate-300 hover:bg-slate-800/80 hover:text-white transition-colors border-b border-slate-800/40 last:border-b-0 cursor-pointer flex items-center gap-2"
@@ -741,11 +741,11 @@ export function QuizModule({
         <TaskProgressCard
           variant="card"
           testId="quiz-loading-card"
-          title="Preparing field identification challenge…"
+          title="Setting up your quiz…"
           stages={[
-            'Fetching Research Grade iNaturalist observations with photos',
-            'Selecting morphologically similar look-alike taxa',
-            'Assembling specimen gallery',
+            'Finding Research Grade photos on iNaturalist',
+            'Choosing look-alike species',
+            'Loading specimen photos',
           ]}
           onCancel={handleCancelLoading}
           className="my-6"
@@ -884,14 +884,13 @@ export function QuizModule({
                       ) : (
                         <div className="space-y-2">
                           <p className="text-slate-300 text-sm font-medium">
-                            The correct answer is{' '}
-                            <i className="text-emerald-300 font-semibold">{currentQuestion.correctAnswer}</i>, not your
-                            guess of <i className="text-rose-300 font-semibold">{selectedAnswer}</i>.
+                            This specimen is{' '}
+                            <i className="text-emerald-300 font-semibold">{currentQuestion.correctAnswer}</i> (you
+                            chose <i className="text-rose-300 font-semibold">{selectedAnswer}</i>).
                           </p>
                           {isGeneratingFeedback ? (
                             <div className="flex items-center gap-2 text-slate-400 text-sm">
-                              <Loader2 size={14} className="animate-spin text-fuchsia-400" /> Comparing diagnostic
-                              differences…
+                              <Loader2 size={14} className="animate-spin text-fuchsia-400" /> Writing comparison…
                             </div>
                           ) : (
                             feedbackText && (

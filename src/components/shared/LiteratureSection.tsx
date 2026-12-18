@@ -17,7 +17,7 @@ export function LiteratureSection({
   locality,
   taxonName,
   title = 'Suggested literature',
-  subtitle = 'Suggested Floras, taxonomic revisions, and monographs for follow-up reading (not independently verified unless listed under Supporting web references).',
+  subtitle = 'Suggested floras, revisions, and monographs for further reading (not independently verified unless listed under Supporting web references).',
   className = '',
 }: LiteratureSectionProps) {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
@@ -109,7 +109,7 @@ export function LiteratureSection({
               {/* Notes / Relevance */}
               {item.notes && (
                 <p className="text-xs text-slate-400 leading-relaxed mb-3 bg-slate-900/40 px-3 py-2 rounded-lg border border-slate-800/40">
-                  <span className="font-semibold text-slate-300">Coverage & Utility: </span>
+                  <span className="font-semibold text-slate-300">Why it’s useful: </span>
                   {item.notes}
                 </p>
               )}

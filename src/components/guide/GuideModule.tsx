@@ -379,7 +379,7 @@ export function GuideModule({
               Guides
             </h1>
             <p className="text-slate-400 text-sm md:text-base">
-              Interactive regional dichotomous keys, diagnostic taxa profiles, and subset comparison.
+              Regional identification keys, species profiles, and side-by-side comparisons.
             </p>
           </div>
         </div>
@@ -431,7 +431,7 @@ export function GuideModule({
               <Bookmark size={14} className="text-amber-400" />
               Saved on this device
             </span>
-            <span className="text-slate-400 font-mono text-[11px]">Stored in this browser only — does not sync across devices. Select a guide to open it.</span>
+            <span className="text-slate-400 font-mono text-[11px]">Saved in this browser only. Select a guide to open it.</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -502,7 +502,7 @@ export function GuideModule({
                 </div>
                 <p className="text-slate-300 line-clamp-2">{specimenContextBanner}</p>
                 <p className="text-[11px] text-slate-400">
-                  Carried as structured specimen context alongside your guide request (separate from custom filter length limits). A regional guide is a candidate reference set, not independent confirmation or proof against unlisted taxa.
+                  Carried from Identify to highlight relevant characters. A regional guide is a candidate reference set, not independent confirmation or proof against unlisted taxa.
                 </p>
               </div>
               <button
@@ -587,7 +587,7 @@ export function GuideModule({
                     onClick={() => setIsEditingRequest(false)}
                     className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-xs font-medium transition-colors"
                   >
-                    Cancel Editing (Keep Current Guide)
+                    Keep current guide
                   </button>
                 )}
               </div>
@@ -617,11 +617,11 @@ export function GuideModule({
                 builderStatus === AppStatus.LOADING ? (
                   <TaskProgressCard
                     variant="banner"
-                    title="Regenerating guide while preserving your current view…"
+                    title="Updating your guide…"
                     stages={[
-                      'Updating taxon list and regional scope…',
-                      'Rebuilding dichotomous key couplets and diagnostics…',
-                      'Validating updated key structure…',
+                      'Refreshing the regional species list',
+                      'Rebuilding the key and species profiles',
+                      'Checking key links',
                     ]}
                     onCancel={handleCancelBuilder}
                     testId="regeneration-status-banner"
@@ -635,7 +635,7 @@ export function GuideModule({
                       <AlertCircle size={16} className="text-rose-400 shrink-0 mt-0.5" />
                       <div className="space-y-0.5">
                         <div className="font-semibold">
-                          Guide regeneration failed — previous guide preserved
+                          Couldn’t update the guide — your previous guide is still open
                         </div>
                         {builderError && <p className="text-rose-300">{builderError}</p>}
                       </div>
@@ -658,7 +658,7 @@ export function GuideModule({
                         }}
                         className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-medium transition-colors cursor-pointer"
                       >
-                        Dismiss &amp; Keep Current Guide
+                        Keep current guide
                       </button>
                     </div>
                   </div>

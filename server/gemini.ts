@@ -1,6 +1,7 @@
 import { GoogleGenAI, Type, ThinkingLevel } from '@google/genai';
 import {
   GEMINI_MODEL,
+  GEMINI_THINKING_LEVEL,
   PROMPT_SCHEMA_VERSION,
   SYSTEM_PROMPT,
   buildCacheNamespace,
@@ -51,15 +52,19 @@ Style & Tone for Botanical Identification Manuals:
 - Transparent, Fluent Precision:
   * Present diagnostic morphology clearly, leading with habit, vegetative organs, inflorescences, flowers, and fruit.
   * When using specialized technical terms (e.g., hysteranthous, moniliform, didynamous), pair them naturally with the observable physical character state so the diagnostic meaning is immediately practical in the field (e.g., "broad leaves that die back before an erect, leafless scape appears with a spherical flower umbel—a hysteranthous pattern in which foliage and flowers are not seen together").
-  * Use active, clean syntax ("native to", "characterized by", "produces", "dies back before flowering", "identified by") with balanced, readable sentences.`;
+  * Use active, clean syntax ("native to", "characterized by", "produces", "dies back before flowering", "identified by") with balanced, readable sentences.
+- Natural, Direct Introductory Prose: Open overviews, recaps, and summaries directly with the plant, place, or finding in natural, fluent sentences. Avoid robotic scaffolding or stiff meta-commentary (never open with "This guide provides a comprehensive treatment of...", "In the regional context of...", "Based on the supplied observations...", or "This overview summarizes..."). Keep morphological descriptions concise and technically precise.`;
 
 const THINKING_LEVEL_MAP: Record<string, ThinkingLevel> = {
   MINIMAL: ThinkingLevel.MINIMAL,
   LOW: ThinkingLevel.LOW,
   MEDIUM: ThinkingLevel.MEDIUM,
   HIGH: ThinkingLevel.HIGH,
-  XHIGH: ThinkingLevel.XHIGH,
+  XHIGH: ((ThinkingLevel as Record<string, ThinkingLevel>).XHIGH ?? ('XHIGH' as ThinkingLevel)),
 };
+
+const DEFAULT_THINKING_LEVEL: ThinkingLevel =
+  THINKING_LEVEL_MAP[GEMINI_THINKING_LEVEL.trim().toUpperCase()] ?? ThinkingLevel.MEDIUM;
 
 export function getConfiguredGeminiModel(rawModel: string | undefined = process.env.GEMINI_MODEL): string {
   const trimmed = rawModel?.trim();
@@ -68,7 +73,7 @@ export function getConfiguredGeminiModel(rawModel: string | undefined = process.
 
 export function resolveThinkingLevel(
   rawLevel: string | undefined = process.env.GEMINI_THINKING_LEVEL,
-  fallback: ThinkingLevel = ThinkingLevel.MEDIUM
+  fallback: ThinkingLevel = DEFAULT_THINKING_LEVEL
 ): ThinkingLevel {
   const normalized = rawLevel?.trim().toUpperCase();
   if (normalized && normalized in THINKING_LEVEL_MAP) {
@@ -111,8 +116,8 @@ export function getThinkingConfig(
   model: string,
   level: ThinkingLevel = resolveThinkingLevel()
 ): { thinkingConfig?: { thinkingLevel: ThinkingLevel } } {
-  if (model.includes('gemini-3') || model.includes('gemini-4')) {
-    // MINIMAL is unsupported on Gemini 4
+  if (model.includes('gemini-3') || model.includes('gemini-4') || model.includes('gemini-helium')) {
+    // MINIMAL is supported on gemini-helium, but unsupported on gemini-4-* (and 3.7/3.8)
     const effectiveLevel =
       (model.includes('3.7') || model.includes('3.8') || model.includes('gemini-4')) &&
       level === ThinkingLevel.MINIMAL
@@ -362,7 +367,7 @@ const taxonSchemaProperties = {
   },
   quickRecap: { 
     type: Type.STRING, 
-    description: "A concise, well-constructed 2-3 sentence overview for a botanical identification manual: state the life form, native range, primary diagnostic morphological characters and phenology, followed by key practical, cultural, or conservation relevance. Keep the style objective, clear, and informative—not lyrical or flowery, but fluent and free of clunky, recondite jargon-stacking." 
+    description: "A concise, natural 2-3 sentence introduction for a botanical handbook: start directly with the taxon (life form, native range, signature diagnostic features, and notable phenology or practical/conservation relevance). Keep it clear, fluent, and objective—no poetic flourishes, no stiff meta-commentary, and no stacked jargon." 
   },
   diagnosticDescription: { 
     type: Type.STRING, 
@@ -619,8 +624,8 @@ Critical Rules:
                   rank: { type: Type.STRING, description: "One of: 'species', 'species_group', 'genus', 'family', 'unresolved'" },
                   family: { type: Type.STRING, description: "Family name if known or supported (helpful intermediate anchor)" },
                   genus: { type: Type.STRING, description: "Genus name if supported at genus or finer" },
-                  statement: { type: Type.STRING, description: "Plain direct statement, e.g. 'Identification supported by the supplied characters: Brassicaceae' or 'Species remains unresolved below Cardamine'" },
-                  why_it_stops_here: { type: Type.STRING, description: "Why evidence supports this rank and why finer separation stops here (or what confirms species)" },
+                  statement: { type: Type.STRING, description: "Clear, direct statement of the supported rank, e.g. 'Supported to family: Brassicaceae' or 'Supported to genus: Cardamine; species remains unresolved'" },
+                  why_it_stops_here: { type: Type.STRING, description: "Concise, natural explanation of why the supplied observations support this rank and what prevents finer separation (or what confirms species)" },
                   limitations_note: { type: Type.STRING, description: "Limitations for difficult complexes, hybrids, subspecies, cultivars, or sterile material" },
                 },
                 required: ['status', 'taxon_name', 'rank', 'statement', 'why_it_stops_here'],
@@ -646,7 +651,7 @@ Critical Rules:
               },
               analysis_summary: {
                 type: Type.STRING,
-                description: "Concise morphological synthesis explaining how the supplied characters narrow candidates without overclaiming",
+                description: "Concise, natural 2-3 sentence synthesis explaining how the observed characters narrow the candidates without overclaiming. Lead directly with the diagnostic findings rather than meta-phrases like 'Based on the supplied characters...'."
               },
               candidates: {
                 type: Type.ARRAY,
@@ -988,7 +993,7 @@ Requirements:
               botanical_overview: {
                 type: Type.OBJECT,
                 properties: {
-                  summary: { type: Type.STRING, description: "One concise paragraph (2-4 sentences) summarizing the place's flora and vegetation" },
+                  summary: { type: Type.STRING, description: "One fluent, direct paragraph (2-4 sentences) introducing the place's vegetation and flora. Open with the landscape and plant life itself rather than 'This overview summarizes...'." },
                   principal_habitats: {
                     type: Type.ARRAY,
                     description: "2 to 5 principal plant habitats actually present at this place",
@@ -1101,8 +1106,8 @@ export async function serverGenerateQuizDistractors(correctTaxon: string): Promi
 export async function serverEvaluateQuizAnswer(correctTaxon: string, guessedTaxon: string): Promise<string> {
   return retryWithBackoff(async () => {
     const ai = getGenAI();
-    const prompt = `In a botanical identification exercise, the learner selected "${guessedTaxon}" for a specimen that is "${correctTaxon}".
-In 2-3 concise, well-written sentences, explain the key diagnostic morphological differences distinguishing "${correctTaxon}" from "${guessedTaxon}". Address the user directly in an encouraging, clear, and precise tone.`;
+    const prompt = `The user chose "${guessedTaxon}" for a photo of "${correctTaxon}".
+In 2-3 clear, natural sentences, explain the main visual and morphological differences separating "${correctTaxon}" from "${guessedTaxon}". Jump straight into what to look for—no robotic framing or filler.`;
 
     try {
       const response = await ai.models.generateContent({
@@ -1240,7 +1245,7 @@ Botanical Requirements:
                 },
                 required: ["target_taxon", "target_locality", "verification_summary"]
               },
-              taxon_overview: { type: Type.STRING, description: "A comprehensive, well-structured botanical overview of the taxon in this region, outlining its diagnostic morphology, key field characters, taxonomic boundaries, regional diversity, and ecological setting in clear, objective prose" },
+              taxon_overview: { type: Type.STRING, description: "A fluent, direct botanical overview of the group in this region—opening with the plants themselves (habit, key field characters, regional diversity, ecological setting, and taxonomic scope) without stiff preamble like 'This guide provides a comprehensive treatment of...'." },
               species_profiles: {
                 type: Type.ARRAY,
                 description: "Profiles of subordinate species or infrageneric groups present in the region. Treat ALL relevant native and established naturalized taxa (typically 8–18 taxa when feasible). Do not restrict to only 4-6 species if 10-14 taxa occur in the region. For mega-diverse groups (30+ taxa), present 15-25 key dominant species or group complexes.",
@@ -1346,8 +1351,8 @@ ${
 
 Botanical Comparison Requirements:
 1. "fastest_distinction_summary":
-   - 2-3 concise, decisive sentences stating the primary morphological character that immediately separates these taxa in the field.
-   - Mention the exact organ (e.g. leaf venation, trichomes, perianth count, fruit wings).
+   - 2-3 direct, natural sentences highlighting the quickest reliable character separating these taxa in the field or herbarium.
+   - Name the exact organ and contrast (e.g., leaf venation, trichomes, perianth count, fruit wings) without stiff boilerplate preamble.
 2. "what_to_examine_next":
    - An ordered list of 3-5 high-priority, concrete diagnostic checks for a botanist holding a specimen or loupe.
    - Include the target organ, recommended observation method (e.g. 10x hand lens, millimeter ruler, gross observation), and what character states indicate which species.
@@ -1391,7 +1396,7 @@ Botanical Comparison Requirements:
               },
               fastest_distinction_summary: {
                 type: Type.STRING,
-                description: 'Short, decisive summary of the single most reliable distinction separating these taxa.',
+                description: '2-3 direct, fluent sentences stating the quickest reliable distinction separating these taxa.',
               },
               what_to_examine_next: {
                 type: Type.ARRAY,

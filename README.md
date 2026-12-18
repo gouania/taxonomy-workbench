@@ -13,7 +13,7 @@ Taxonomy Workbench is a single-repository TypeScript application consisting of a
 - **Backend:** Node.js 22, Express 4 (`server.ts`), `@google/genai` (`server/gemini.ts`).
 - **Build & Tooling:** Vite 6 (frontend bundle), `esbuild` (bundles `server.ts` into `dist/server.cjs`), `tsx` (TypeScript execution for development and tests).
 - **External Integrations:**
-  - **Google Gemini API** (server-side only via `POST /api/gemini`, default model `gemini-4-hydrogen` with configurable `ThinkingLevel` and optional Google Search grounding).
+  - **Google Gemini API** (server-side only via `POST /api/gemini`, default model `gemini-helium` with configurable `ThinkingLevel` and optional Google Search grounding).
   - **iNaturalist REST API v1 & v2** (client-side fetches for taxon photos, place boundary resolution, locality observations, and quiz specimens).
   - **OpenStreetMap** (`iframe` map embeds in *Places & flora*) and outbound search links to POWO, WFO, IPNI, GBIF, BHL, and HUH.
 - **Persistence:** Browser `localStorage` only (24-hour response cache keyed by model/thinking tag, recent searches, field bookmarks, and up to 20 device-saved structured guides). No server-side database is used.
@@ -70,8 +70,8 @@ Secrets must be kept strictly server-side and never committed to Git. See `.env.
 | Variable | Required | Where Used | Purpose |
 | :--- | :---: | :--- | :--- |
 | `GEMINI_API_KEY` *(or `API_KEY`)* | Yes (for AI actions) | `server/gemini.ts` | Authenticates server-side requests to the Google Gemini API. |
-| `GEMINI_MODEL` | Optional (`gemini-4-hydrogen`) | `server/gemini.ts` | Overrides the default Gemini model ID without code changes (propagated to client cache namespace via `GET /api/config`). |
-| `GEMINI_THINKING_LEVEL` | Optional (`MEDIUM`) | `server/gemini.ts` | Overrides the default thinking level for primary synthesis actions (`LOW`, `MEDIUM`, `HIGH`, `XHIGH`). Lightweight helper actions retain `LOW`. |
+| `GEMINI_MODEL` | Optional (`gemini-helium`) | `server/gemini.ts` | Overrides the default Gemini model ID without code changes (propagated to client cache namespace via `GET /api/config`). |
+| `GEMINI_THINKING_LEVEL` | Optional (`MEDIUM`) | `server/gemini.ts` | Overrides the default thinking level for primary synthesis actions (`MINIMAL` on `gemini-helium`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH`). Lightweight helper actions retain `LOW`. |
 | `PORT` | Optional (`3000`) | `server.ts` | Listening port for the HTTP server (defaults to `3000` for AI Studio compatibility). |
 | `TRUST_PROXY` | Optional (`false`) | `server.ts` | Express `trust proxy` setting. Defaults to `false` to prevent `X-Forwarded-For` spoofing; set to `1` when deployed behind a single trusted reverse proxy (e.g., Cloud Run, Nginx, Cloudflare). |
 | `NODE_ENV` | Optional (`production` when running `npm start` / `server.cjs`) | `server.ts` | Switches Express from Vite dev middleware to serving built static assets from `dist/`. |

@@ -294,6 +294,27 @@ test('validateDichotomousKey detects duplicate couplet IDs, missing destinations
   assert.match(keyHtml, /separately from botanical accuracy/i);
 });
 
+test('KeyRunner shows Complete Couplet List as the first and default view, with Interactive Key Runner second', () => {
+  const keyHtml = renderToStaticMarkup(
+    React.createElement(KeyRunner, {
+      keyItems: makeValidKey(),
+      speciesProfiles: makeValidSpecies(),
+      targetLocality: 'Southern England',
+    })
+  );
+
+  const listTabIndex = keyHtml.indexOf('Complete Couplet List');
+  const runnerTabIndex = keyHtml.indexOf('Interactive Key Runner');
+  assert.ok(listTabIndex !== -1 && runnerTabIndex !== -1, 'Both key view mode buttons must render');
+  assert.ok(listTabIndex < runnerTabIndex, 'Complete Couplet List must appear before Interactive Key Runner');
+
+  // Default view renders the full couplet list (not the single-couplet runner prompt)
+  assert.match(keyHtml, /aria-pressed="true"[^>]*>.*Complete Couplet List/);
+  assert.match(keyHtml, /aria-pressed="false"[^>]*>.*Interactive Key Runner/);
+  assert.match(keyHtml, /Start from here/);
+  assert.doesNotMatch(keyHtml, /Choose the description that best fits your plant:/);
+});
+
 // -----------------------------------------------------------------------------
 // 3. Absent Sources & Provenance Separation Fixtures
 // -----------------------------------------------------------------------------
@@ -468,7 +489,7 @@ test('StructuredResultPanel renders dedicated print view with overview, all taxa
 // -----------------------------------------------------------------------------
 
 test('MODEL_CACHE_TAG encodes active Gemini model and thinking level', () => {
-  assert.equal(MODEL_CACHE_TAG, 'gemini-4-hydrogen_MEDIUM');
+  assert.equal(MODEL_CACHE_TAG, 'gemini-helium_MEDIUM');
 });
 
 test('GuideModule initial render uses updated labels and print:hidden chrome', () => {

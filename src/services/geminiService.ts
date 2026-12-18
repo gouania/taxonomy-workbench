@@ -19,9 +19,15 @@ import {
   validateIdentifyResult,
   buildSourceProvenance,
 } from '../utils/guideValidation';
+import { GEMINI_MODEL } from '../constants';
 import { cacheService } from './cacheService';
 
 let pendingConfigSync: Promise<string | null> | null = null;
+let activeRuntimeModel: string = GEMINI_MODEL;
+
+export function getActiveRuntimeModel(): string {
+  return activeRuntimeModel;
+}
 
 export async function syncRuntimeCacheNamespace(signal?: AbortSignal): Promise<string | null> {
   if (cacheService.isNamespaceVerified()) {
@@ -36,6 +42,9 @@ export async function syncRuntimeCacheNamespace(signal?: AbortSignal): Promise<s
         });
         if (!res.ok) return null;
         const data = await res.json();
+        if (typeof data?.model === 'string' && data.model.trim()) {
+          activeRuntimeModel = data.model.trim();
+        }
         if (typeof data?.cacheNamespace === 'string' && data.cacheNamespace.trim()) {
           const ns = data.cacheNamespace.trim();
           cacheService.setRuntimeNamespace(ns);

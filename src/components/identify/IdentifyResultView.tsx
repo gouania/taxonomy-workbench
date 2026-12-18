@@ -245,7 +245,7 @@ export function IdentifyResultView({
             </ul>
           ) : (
             <p className="text-xs text-slate-400">
-              Limited morphological evidence was supplied; check candidates and follow-up questions below.
+              Only limited characters were provided—review the candidates and follow-up questions below.
             </p>
           )}
           <div className="pt-1 text-sm text-slate-300">
@@ -313,7 +313,7 @@ export function IdentifyResultView({
             <p className="text-[11px] text-slate-400 flex items-start gap-1.5 leading-relaxed">
               <Info size={13} className="text-slate-500 shrink-0 mt-0.5" />
               <span>
-                A regional guide or comparison is a candidate aid, not independent verification. Agreement across workbench outputs does not confirm an identification, and regional lists do not prove an unlisted or introduced taxon cannot occur.
+                Guides and comparisons help narrow candidates, but they are not independent verification—unlisted or introduced species can still occur.
               </span>
             </p>
           </div>
@@ -333,7 +333,7 @@ export function IdentifyResultView({
                 Candidate Character Comparison
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                Supplied specimen observations compared directly against remaining candidates.
+                How your observations line up with the remaining candidates.
               </p>
             </div>
             {result.candidates.length >= 2 && (
@@ -473,7 +473,7 @@ export function IdentifyResultView({
               Recorded follow-up observations ({recordedObservations.length})
             </h3>
             <span className="text-xs text-slate-400">
-              Correct any earlier answer or switch it to Not observed / Unsure, then re-evaluate.
+              Edit or remove any answer below, then re-evaluate.
             </span>
           </div>
 
@@ -570,7 +570,7 @@ export function IdentifyResultView({
                 Narrow down further — Follow-up questions
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                Adapted to {sup.status === 'resolved_to_rank' ? sup.taxon_name : 'the remaining candidates'}. Selecting <span className="text-slate-200 font-medium">Not observed</span> or <span className="text-slate-200 font-medium">Unsure</span> treats the feature as missing rather than absent.
+                Tailored to {sup.status === 'resolved_to_rank' ? sup.taxon_name : 'the remaining candidates'}. Choosing <span className="text-slate-200 font-medium">Not observed</span> or <span className="text-slate-200 font-medium">Unsure</span> treats a character as missing rather than absent.
               </p>
             </div>
           </div>
@@ -681,8 +681,8 @@ export function IdentifyResultView({
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <span className="text-xs text-slate-400">
               {hasDraftAnswers
-                ? `${Object.keys(draftAnswers).length} response${Object.keys(draftAnswers).length === 1 ? '' : 's'} ready to incorporate`
-                : 'Select one or more answers above to narrow the identification.'}
+                ? `${Object.keys(draftAnswers).length} answer${Object.keys(draftAnswers).length === 1 ? '' : 's'} ready`
+                : 'Select one or more answers above to update the identification.'}
             </span>
             <button
               type="button"
@@ -693,7 +693,7 @@ export function IdentifyResultView({
               {isUpdating ? (
                 <>
                   <Loader2 size={16} className="animate-spin" />
-                  <span>Reconsidering identification...</span>
+                  <span>Updating identification…</span>
                 </>
               ) : (
                 <>

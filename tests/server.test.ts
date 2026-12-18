@@ -175,14 +175,25 @@ test('server exposes /health, enforces 256kb JSON limit, validates JSON, and iso
 });
 
 test('Gemini model and thinking level are env-configurable while preserving defaults and task-specific levels', () => {
-  assert.equal(getConfiguredGeminiModel(undefined), 'gemini-4-hydrogen');
-  assert.equal(getConfiguredGeminiModel('   '), 'gemini-4-hydrogen');
+  assert.equal(getConfiguredGeminiModel(undefined), 'gemini-helium');
+  assert.equal(getConfiguredGeminiModel('   '), 'gemini-helium');
   assert.equal(getConfiguredGeminiModel('gemini-2.5-pro'), 'gemini-2.5-pro');
 
   assert.equal(resolveThinkingLevel(undefined), ThinkingLevel.MEDIUM);
   assert.equal(resolveThinkingLevel('high'), ThinkingLevel.HIGH);
   assert.equal(resolveThinkingLevel('LOW'), ThinkingLevel.LOW);
   assert.equal(resolveThinkingLevel('invalid-level'), ThinkingLevel.MEDIUM);
+
+  // Gemini Helium supports MINIMAL/LOW/MEDIUM/HIGH/XHIGH
+  assert.deepEqual(getThinkingConfig('gemini-helium', ThinkingLevel.MEDIUM), {
+    thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+  });
+  assert.deepEqual(getThinkingConfig('gemini-helium', ThinkingLevel.LOW), {
+    thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+  });
+  assert.deepEqual(getThinkingConfig('gemini-helium', ThinkingLevel.MINIMAL), {
+    thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+  });
 
   // Gemini 4 supports LOW/MEDIUM/HIGH/XHIGH and maps unsupported MINIMAL to MEDIUM
   assert.deepEqual(getThinkingConfig('gemini-4-hydrogen', ThinkingLevel.LOW), {
@@ -192,7 +203,7 @@ test('Gemini model and thinking level are env-configurable while preserving defa
     thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
   });
 
-  // Non-Gemini 3/4 models omit thinkingConfig cleanly
+  // Non-Gemini 3/4/Helium models omit thinkingConfig cleanly
   assert.deepEqual(getThinkingConfig('gemini-2.5-pro', ThinkingLevel.MEDIUM), {});
 
   // Hardcoded AI Studio telemetry header is removed

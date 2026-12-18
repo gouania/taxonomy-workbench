@@ -245,12 +245,12 @@ export function IdentifyModule({
         const latStr = latitude >= 0 ? `${latitude.toFixed(4)}° N` : `${Math.abs(latitude).toFixed(4)}° S`;
         const lngStr = longitude >= 0 ? `${longitude.toFixed(4)}° E` : `${Math.abs(longitude).toFixed(4)}° W`;
         setLocation(`${latStr}, ${lngStr}`);
-        setGpsStatus('GPS coordinates acquired');
+        setGpsStatus('Location found');
         setTimeout(() => setGpsStatus(null), 3500);
       },
       (err) => {
         setIsLocating(false);
-        setGpsStatus(`GPS error: ${err.message || 'Location access denied'}`);
+        setGpsStatus(`Couldn’t get location: ${err.message || 'access denied'}`);
         setTimeout(() => setGpsStatus(null), 4500);
       },
       { timeout: 10000, enableHighAccuracy: true }
@@ -543,7 +543,7 @@ export function IdentifyModule({
                 }}
               />
               <p className="text-[11px] text-slate-500">
-                Place context is regional background only—select or describe a habitat below only if you observed it at the collection site.
+                Used as regional background only—add a habitat below only if you observed it at the site.
               </p>
             </div>
           )}
@@ -560,10 +560,10 @@ export function IdentifyModule({
                 onClick={handleUseGPS}
                 disabled={isLocating || isLoading}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-cyan-400 hover:text-cyan-300 border border-slate-700/60 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
-                title="Acquire current device GPS coordinates"
+                title="Use your current location"
               >
                 {isLocating ? <Loader2 size={13} className="animate-spin" /> : <MapPin size={13} />}
-                <span>{isLocating ? 'Acquiring GPS...' : 'Use Current GPS'}</span>
+                <span>{isLocating ? 'Locating…' : 'Use my location'}</span>
               </button>
             </div>
             <div className="relative">
@@ -628,7 +628,7 @@ export function IdentifyModule({
               maxLength={IDENTIFY_LIMITS.habitat}
               value={observedHabitat}
               onChange={(e) => setObservedHabitat(e.target.value)}
-              placeholder='Optional—only if observed on site (e.g., "moist riparian shade, 1,200 m")'
+              placeholder='e.g., moist shaded streambank, 1,200 m'
               className="w-full bg-slate-950/40 border border-slate-800/80 focus:border-cyan-500/70 rounded-xl px-4 py-2 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 text-xs transition-all"
               disabled={isLoading}
             />
@@ -710,7 +710,7 @@ export function IdentifyModule({
               {isLoading ? (
                 <>
                   <Loader2 size={18} className="animate-spin" />
-                  <span>Evaluating specimen characters...</span>
+                  <span>Identifying…</span>
                 </>
               ) : (
                 <>
@@ -756,7 +756,7 @@ export function IdentifyModule({
             <SlidersHorizontal size={18} className="text-cyan-400" />
             <span className="font-semibold text-sm">Describe the plant (Optional Character Matrix)</span>
             <span className="text-xs text-slate-500 font-normal hidden sm:inline">
-              (72 anatomical traits)
+              ({CHARACTER_GROUPS.reduce((sum, g) => sum + g.characters.length, 0)} traits)
             </span>
             {selectedCharacters.size > 0 && (
               <span className="px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-400 text-xs border border-cyan-800 font-mono font-medium">
@@ -773,7 +773,7 @@ export function IdentifyModule({
           <div className="p-4 md:p-6 border-t border-slate-800/80 bg-slate-950/40 space-y-4 animate-in fade-in duration-300">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/60 text-xs text-slate-400">
               <span>
-                Select macroscopic or microscopic features observed on vegetative organs or floral dissections:
+                Check any vegetative or floral characters you can observe:
               </span>
               <button
                 type="button"
@@ -804,11 +804,11 @@ export function IdentifyModule({
         <TaskProgressCard
           variant="banner"
           testId="identify-updating-banner"
-          title="Reconsidering identification with updated observations while keeping your previous view…"
+          title="Updating identification…"
           stages={[
-            'Integrating recorded follow-up observations',
-            'Cross-checking candidate taxa against regional flora',
-            'Refining supported rank and next observations to examine',
+            'Incorporating your new observations',
+            'Checking candidates against regional floras',
+            'Updating the best-supported rank and next checks',
           ]}
           onCancel={handleCancelIdentify}
           className="mt-8"
@@ -826,7 +826,7 @@ export function IdentifyModule({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 cursor-pointer"
             >
               <RotateCcw size={13} />
-              <span>Retry evaluation</span>
+              <span>Try again</span>
             </button>
           )}
         </div>
@@ -837,11 +837,11 @@ export function IdentifyModule({
         <TaskProgressCard
           variant="card"
           testId="identify-loading-card"
-          title="Evaluating specimen characters…"
+          title="Evaluating your specimen…"
           stages={[
-            'Reading field notes and checked morphological characters',
-            'Matching candidate taxa against regional botanical references',
-            'Separating supported rank, remaining candidates, and next observations',
+            'Reviewing your notes and selected traits',
+            'Checking candidates against regional floras',
+            'Determining the best-supported rank and what to examine next',
           ]}
           onCancel={handleCancelIdentify}
           className="mt-8"

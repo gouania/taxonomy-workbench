@@ -265,7 +265,7 @@ export function ProfilesModule({
                   : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
               }`}
             >
-              Single Analysis
+              Single Taxon
             </button>
             <button
               onClick={() => setMode('compare')}
@@ -301,7 +301,7 @@ export function ProfilesModule({
                   disabled={!singleQuery.trim() || isLoading}
                   className="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-1.5 rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
-                  {isLoading ? <Loader2 size={18} className="animate-spin" /> : 'Analyze'}
+                  {isLoading ? <Loader2 size={18} className="animate-spin" /> : 'Explore'}
                 </button>
               </div>
             </div>
@@ -352,7 +352,7 @@ export function ProfilesModule({
                   }
                 }}
                 onKeyDown={(e) => e.key === 'Enter' && handleSingleSearch(singleQuery)}
-                placeholder="Locality context (Optional, e.g., 'California', 'UK')"
+                placeholder="Place or region (optional, e.g., California, UK)"
                 className="w-full bg-slate-900/30 border border-slate-700/30 rounded-xl py-3 pl-12 pr-10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 transition-all font-sans shadow-inner"
                 disabled={isLoading}
               />
@@ -470,7 +470,7 @@ export function ProfilesModule({
                   }
                 }}
                 onKeyDown={(e) => e.key === 'Enter' && handleCompareSearch()}
-                placeholder="Locality context (Optional, e.g., 'California', 'UK')"
+                placeholder="Place or region (optional, e.g., California, UK)"
                 className="w-full bg-slate-800/30 border border-slate-700/30 rounded-xl py-3 pl-12 pr-10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 transition-all font-sans"
                 disabled={isLoading}
               />
@@ -495,7 +495,7 @@ export function ProfilesModule({
                   <div className="font-semibold text-cyan-300">Specimen notes carried from Identify</div>
                   <p className="text-slate-300">{specimenBanner}</p>
                   <p className="text-[11px] text-slate-400">
-                    Side-by-side profiles are for comparison only and do not serve as independent confirmation.
+                    For side-by-side comparison only — not independent confirmation.
                   </p>
                 </div>
                 <button
@@ -537,18 +537,18 @@ export function ProfilesModule({
         <TaskProgressCard
           variant="card"
           testId="profiles-loading-card"
-          title={mode === 'compare' ? 'Comparing diagnostic characters…' : 'Building taxonomic profile…'}
+          title={mode === 'compare' ? 'Comparing taxa…' : 'Loading taxon profile…'}
           stages={
             mode === 'compare'
               ? [
-                  'Reviewing accepted nomenclature and overlapping characters',
-                  'Identifying decisive vegetative and reproductive differences',
-                  'Checking regional treatments and supporting references',
+                  'Checking accepted names and overlapping traits',
+                  'Highlighting key vegetative and floral differences',
+                  'Checking regional floras and references',
                 ]
               : [
-                  'Resolving accepted name, authority, and placement',
-                  'Compiling diagnostic characters and look-alike distinctions',
-                  'Checking regional distribution and flora references',
+                  'Checking accepted name, authority, and placement',
+                  'Gathering diagnostic traits and similar species',
+                  'Checking regional distribution and references',
                 ]
           }
           onCancel={handleCancelRequest}

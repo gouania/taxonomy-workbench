@@ -13,7 +13,7 @@ import {
   X
 } from 'lucide-react';
 import React, { useState, useEffect, useRef } from 'react';
-import { GEMINI_MODEL } from './constants';
+import { formatModelDisplayName, GEMINI_MODEL } from './constants';
 import { AuthoritiesModule } from './components/authorities/AuthoritiesModule';
 import { IdentifyModule } from './components/identify/IdentifyModule';
 import { ProfilesModule } from './components/profiles/ProfilesModule';
@@ -24,7 +24,7 @@ import { BackToTop } from './components/shared/BackToTop';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { FavoritesDrawer } from './components/shared/FavoritesDrawer';
 import { historyFavoritesService } from './services/historyFavoritesService';
-import { syncRuntimeCacheNamespace } from './services/geminiService';
+import { getActiveRuntimeModel, syncRuntimeCacheNamespace } from './services/geminiService';
 import { ModuleType, NavigationTarget, PlaceRef } from './types';
 
 export default function App() {
@@ -46,13 +46,20 @@ export default function App() {
     historyFavoritesService.getFavorites().length
   );
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
+  const [activeModel, setActiveModel] = useState<string>(GEMINI_MODEL);
 
-  // Sync browser cache namespace with active server-side model, thinking level, and prompt/schema version
+  // Sync browser cache namespace and displayed model with active server-side config
   useEffect(() => {
     const controller = new AbortController();
-    syncRuntimeCacheNamespace(controller.signal).catch(() => {
-      // Ignore AbortError on unmount (e.g., React StrictMode double-mount)
-    });
+    syncRuntimeCacheNamespace(controller.signal)
+      .then(() => {
+        if (!controller.signal.aborted) {
+          setActiveModel(getActiveRuntimeModel());
+        }
+      })
+      .catch(() => {
+        // Ignore AbortError on unmount (e.g., React StrictMode double-mount)
+      });
     return () => controller.abort();
   }, []);
 
@@ -305,7 +312,7 @@ export default function App() {
                     <MapPin size={15} className="text-cyan-400 shrink-0" />
                     <div>
                       <div className="font-semibold">Places &amp; flora</div>
-                      <div className="text-[10px] text-slate-400 font-normal">Habitats, plants &amp; workflows</div>
+                      <div className="text-[10px] text-slate-400 font-normal">Habitats and local flora</div>
                     </div>
                   </button>
 
@@ -335,7 +342,7 @@ export default function App() {
                     <GraduationCap size={15} className="text-fuchsia-400 shrink-0" />
                     <div>
                       <div className="font-semibold">Field Quiz</div>
-                      <div className="text-[10px] text-slate-400 font-normal">Photo ID trainer</div>
+                      <div className="text-[10px] text-slate-400 font-normal">Practise with field photos</div>
                     </div>
                   </button>
                 </div>
@@ -397,10 +404,10 @@ export default function App() {
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm leading-relaxed mb-4 text-slate-400">
-                  Choose a plant group and locality to construct parallel dichotomous keys, diagnostic taxa profiles, and subset comparison matrices.
+                  Choose a plant group and place to build a regional dichotomous key, species profiles, and side-by-side comparisons.
                 </p>
                 <span className="text-cyan-400 font-semibold text-xs flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                  Open Field Guides →
+                  Build a guide →
                 </span>
               </button>
 
@@ -431,10 +438,10 @@ export default function App() {
                 </div>
                 <h3 className="font-display text-xl font-bold mb-2 text-white">Explore Taxa</h3>
                 <p className="text-xs sm:text-sm leading-relaxed mb-4 text-slate-400">
-                  Detailed botanical reference profiles with morphological diagnosis, confusable taxa, literature, and side-by-side comparison.
+                  Look up any taxon for diagnostic characters, similar species, literature, and side-by-side comparisons.
                 </p>
                 <span className="text-cyan-400 font-semibold text-xs flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                  Explore Profiles →
+                  Explore taxa →
                 </span>
               </button>
 
@@ -442,7 +449,7 @@ export default function App() {
 
             {/* Secondary Destinations bar (More tools: Localities, Authorities, Quiz) */}
             <div className="p-4 rounded-2xl border border-slate-800 bg-slate-900/40 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span className="font-semibold text-slate-300">Additional Reference Modules:</span>
+              <span className="font-semibold text-slate-300">More tools:</span>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => handleNavigate({ module: 'localities' })}
@@ -613,7 +620,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-1 pb-2 border-b border-slate-800">
-              <span className="text-xs font-semibold text-slate-300">Additional Modules</span>
+              <span className="text-xs font-semibold text-slate-300">More tools</span>
               <button
                 type="button"
                 onClick={() => setIsMobileMoreOpen(false)}
@@ -636,7 +643,7 @@ export default function App() {
               <MapPin size={18} className="text-cyan-400 shrink-0" />
               <div>
                 <div className="text-sm font-semibold">Places &amp; flora</div>
-                <div className="text-xs text-slate-400">Habitats, characteristic plants, and local workflows</div>
+                <div className="text-xs text-slate-400">Habitats, local flora, and place-based tools</div>
               </div>
             </button>
 
@@ -668,7 +675,7 @@ export default function App() {
               <GraduationCap size={18} className="text-fuchsia-400 shrink-0" />
               <div>
                 <div className="text-sm font-semibold">Field Quiz</div>
-                <div className="text-xs text-slate-400">Photo identification trainer</div>
+                <div className="text-xs text-slate-400">Practise with field photos</div>
               </div>
             </button>
           </div>
@@ -678,9 +685,11 @@ export default function App() {
       {/* Footer */}
       <footer className="border-t py-8 text-center text-sm print:hidden mb-16 md:mb-0 bg-slate-950 border-slate-900 text-slate-500">
         <p className="mb-2">Taxonomy Workbench &bull; Developed by Daniel Cahen</p>
-        <p className="mb-4 text-xs opacity-80">Content generated using Gemini 4 Hydrogen</p>
+        <p className="mb-4 text-xs opacity-80">
+          Content generated using {formatModelDisplayName(activeModel)}
+        </p>
         <p className="text-xs max-w-2xl mx-auto px-4 leading-relaxed">
-          Disclaimer: This tool uses AI to generate taxonomic information. Always check literature and specimens for critical identifications.
+          AI-generated taxonomic reference. Always verify critical identifications against published floras and specimens.
         </p>
       </footer>
 

@@ -63,7 +63,7 @@ export function FavoritesDrawer({ isOpen, onClose, onNavigate }: FavoritesDrawer
                 </span>
               </h3>
               <p className="text-xs text-slate-400">
-                Starred taxa saved on this device for quick reference.
+                Saved taxa on this device.
               </p>
             </div>
           </div>
@@ -81,9 +81,9 @@ export function FavoritesDrawer({ isOpen, onClose, onNavigate }: FavoritesDrawer
           {favorites.length === 0 ? (
             <div className="h-64 flex flex-col items-center justify-center text-center p-6 text-slate-500">
               <Bookmark size={36} className="mb-3 stroke-1 text-slate-600" />
-              <p className="text-sm font-medium text-slate-300 mb-1">No Bookmarked Taxa</p>
+              <p className="text-sm font-medium text-slate-300 mb-1">No bookmarks yet</p>
               <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
-                Click the Star icon on any taxon profile to bookmark specimens for quick offline reference.
+                Star any taxon profile to save it here for quick access.
               </p>
             </div>
           ) : (
@@ -145,7 +145,7 @@ export function FavoritesDrawer({ isOpen, onClose, onNavigate }: FavoritesDrawer
         {favorites.length > 0 && (
           <div className="pt-4 border-t border-slate-800 text-center">
             <p className="text-[11px] text-slate-500 font-mono">
-              Saved in this browser on this device — does not sync across devices
+              Saved in this browser only
             </p>
           </div>
         )}

@@ -130,11 +130,11 @@ export function AuthoritiesModule({ initialQuery = '', onNavigate }: Authorities
         <TaskProgressCard
           variant="card"
           testId="authorities-loading-card"
-          title={`Looking up authority “${query.trim()}”…`}
+          title={`Looking up “${query.trim()}”…`}
           stages={[
-            'Checking IPNI standard author abbreviations',
-            'Compiling career milestones and herbarium collections',
-            'Verifying major taxonomic publications',
+            'Checking IPNI author records',
+            'Gathering biography and herbarium collections',
+            'Listing major publications',
           ]}
           onCancel={handleCancel}
         />

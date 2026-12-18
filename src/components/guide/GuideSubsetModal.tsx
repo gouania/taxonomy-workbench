@@ -122,9 +122,9 @@ export function GuideSubsetModal({
             <div className="py-16 text-center space-y-4">
               <Loader2 size={40} className="animate-spin text-cyan-400 mx-auto" />
               <div className="space-y-1">
-                <h3 className="text-base font-semibold text-white">Comparing selected taxa…</h3>
+                <h3 className="text-base font-semibold text-white">Comparing {selectedTaxa.length} taxa…</h3>
                 <p className="text-xs text-slate-400 max-w-md mx-auto">
-                  Comparing diagnostic characters for {selectedTaxa.length} selected taxa in this guide.
+                  Looking for the clearest ways to tell them apart.
                 </p>
               </div>
             </div>
@@ -163,7 +163,7 @@ export function GuideSubsetModal({
                     className="p-3.5 rounded-xl bg-cyan-950/25 border border-cyan-800/40 text-cyan-100 text-xs space-y-1"
                   >
                     <strong className="font-semibold text-cyan-300 block">
-                      Specimen Record Evaluated Against Candidates:
+                      Your specimen notes:
                     </strong>
                     <p className="text-slate-300 leading-relaxed">{summary}</p>
                   </div>
@@ -175,7 +175,7 @@ export function GuideSubsetModal({
                 <div className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-800/40 text-amber-200 text-xs flex gap-2.5 items-start">
                   <AlertCircle size={16} className="text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="font-semibold block mb-0.5">Active Constraint Advisory:</strong>
+                    <strong className="font-semibold block mb-0.5">Note on active constraints:</strong>
                     <span>{data.constraints_advisory}</span>
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export function GuideSubsetModal({
               <div className="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-700/40 space-y-2">
                 <div className="flex items-center gap-2 text-emerald-400 font-semibold text-sm uppercase tracking-wide">
                   <Sparkles size={16} />
-                  <span>Fastest Way to Distinguish Them in the Field</span>
+                  <span>Fastest way to tell them apart</span>
                 </div>
                 <p className="text-sm sm:text-base text-emerald-100 leading-relaxed font-sans font-medium">
                   {data.fastest_distinction_summary}
@@ -198,9 +198,9 @@ export function GuideSubsetModal({
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
                       <Eye size={16} className="text-cyan-400" />
-                      <span>What to Examine Next (Ordered Priority)</span>
+                      <span>What to check first</span>
                     </h3>
-                    <span className="text-xs text-slate-400 font-mono">Field Protocol</span>
+                    <span className="text-xs text-slate-400 font-mono">In priority order</span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -241,7 +241,7 @@ export function GuideSubsetModal({
                       <span>Diagnostic Character Matrix</span>
                     </h3>
                     <p className="text-xs text-slate-400">
-                      Diagnostic differences appear first. Check supporting references and note any overlapping or uncertain character states.
+                      Key differences are listed first. Watch for overlapping or variable traits.
                     </p>
                   </div>
 
@@ -366,7 +366,7 @@ export function GuideSubsetModal({
                 <div className="p-4 rounded-xl bg-slate-950/40 border border-slate-800 space-y-2 text-xs">
                   <h4 className="font-semibold text-slate-400 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                     <HelpCircle size={13} className="text-amber-400" />
-                    <span>Botanical Limitations & Variation Caveats</span>
+                    <span>Limitations &amp; variation</span>
                   </h4>
                   <ul className="list-disc list-inside space-y-1 text-slate-300 leading-relaxed">
                     {data.limitations.map((lim, i) => (
@@ -439,7 +439,7 @@ export function GuideSubsetModal({
 
         {/* Footer */}
         <div className="p-4 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between text-xs text-slate-500">
-          <span>Comparing a subset preserves the complete guide. All other taxa remain accessible.</span>
+          <span>Your full guide stays open when you close this comparison.</span>
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium transition-colors cursor-pointer"

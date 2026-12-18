@@ -267,7 +267,7 @@ export function LocalitiesModule({
       },
       (err) => {
         setIsLocating(false);
-        setLocationNotice(`Unable to retrieve GPS coordinates: ${err.message || 'Access denied'}`);
+        setLocationNotice(`Couldn’t get your location: ${err.message || 'access denied'}`);
         setTimeout(() => setLocationNotice(null), 4500);
       },
       { timeout: 10000, enableHighAccuracy: true }
@@ -327,7 +327,7 @@ export function LocalitiesModule({
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/50 text-xs font-semibold transition-all cursor-pointer shadow-sm disabled:opacity-50"
             >
               {isLocating ? <Loader2 size={14} className="animate-spin" /> : <MapPin size={14} />}
-              <span>{isLocating ? 'Acquiring GPS...' : 'Use my location'}</span>
+              <span>{isLocating ? 'Locating…' : 'Use my location'}</span>
             </button>
 
             {locationNotice && (
@@ -372,7 +372,7 @@ export function LocalitiesModule({
                 Multiple places match “{disambiguationChoices.originalQuery}”
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Select the specific place you want to explore so habitats and iNaturalist observations match the right location.
+                Pick the exact place you mean so the habitats and iNaturalist observations match.
               </p>
             </div>
           </div>
@@ -452,11 +452,11 @@ export function LocalitiesModule({
         <TaskProgressCard
           variant="card"
           testId="locality-loading-card"
-          title="Loading place overview and habitats…"
+          title="Exploring this place…"
           stages={[
-            'Resolving geographic scope and boundaries',
-            'Gathering principal habitats and characteristic flora',
-            'Checking regional references and conservation context',
+            'Finding location and boundaries',
+            'Identifying main habitats and typical plants',
+            'Checking regional floras and references',
           ]}
           onCancel={handleCancelExploration}
           className="my-8"

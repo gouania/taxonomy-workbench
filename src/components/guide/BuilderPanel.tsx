@@ -34,23 +34,23 @@ export const MATERIAL_PRESET_FILTERS = [
     id: 'fresh',
     label: 'Fresh material (living plants)',
     shortLabel: 'Fresh material',
-    description: 'Include field characters best observed on living plants (corolla hue, odor, sap/latex, 3D habit).',
+    description: 'Use characters visible on living plants (flower color, scent, sap, habit).',
   },
   {
     id: 'herbarium',
     label: 'Herbarium material (dried specimens)',
     shortLabel: 'Herbarium material',
-    description: 'Prioritize characters preserved on pressed sheets; avoid relying on fleeting color, odor, or sap.',
+    description: 'Rely on characters preserved on dried sheets; avoid fleeting color, scent, or sap.',
   },
 ];
 
 export const PRESET_FILTERS = [
   ...MATERIAL_PRESET_FILTERS,
-  { id: 'vegetative', label: 'Vegetative characters only', description: 'Rely only on leaves, stem, bark, or habit characters (ignores flowers/fruits).' },
-  { id: 'flowering', label: 'Focus on flowering specimens', description: 'Prioritize floral morphology, petals, and inflorescences in the key and profiles.' },
-  { id: 'fruiting', label: 'Focus on fruiting/seeding specimens', description: 'Prioritize fruit, seed, cone, or spore characteristics in diagnosis.' },
-  { id: 'woody', label: 'Woody subset only', description: 'Focus exclusively on woody plants (trees, shrubs, woody vines) within target taxon.' },
-  { id: 'herbaceous', label: 'Herbaceous subset only', description: 'Focus exclusively on herbaceous species, excluding any woody plants.' }
+  { id: 'vegetative', label: 'Vegetative characters only', description: 'Leaves, stems, bark, and habit only (no flowers or fruits).' },
+  { id: 'flowering', label: 'Focus on flowering specimens', description: 'Emphasize flowers, petals, and inflorescences in the key and profiles.' },
+  { id: 'fruiting', label: 'Focus on fruiting/seeding specimens', description: 'Emphasize fruits, seeds, cones, or spores.' },
+  { id: 'woody', label: 'Woody subset only', description: 'Trees, shrubs, and woody vines only.' },
+  { id: 'herbaceous', label: 'Herbaceous subset only', description: 'Herbaceous species only.' }
 ];
 
 const MUTUALLY_EXCLUSIVE_MATERIAL = new Set(['fresh', 'herbarium']);
@@ -153,7 +153,7 @@ export function BuilderPanel({
         {/* Quick Example Requests */}
         <div className="pt-1">
           <span className="text-[11px] text-slate-400 font-mono uppercase tracking-wider block mb-1.5 font-semibold">
-            Example Field Inquiries:
+            Examples:
           </span>
           <div className="flex flex-wrap gap-1.5">
             {[
@@ -215,7 +215,7 @@ export function BuilderPanel({
                   <span className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/60 font-mono">Default</span>
                 </div>
                 <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                  Aim to include native and established introduced taxa. Coverage may be incomplete; check the guide’s scope and references.
+                  Includes native and established introduced species. Check the scope and references for completeness.
                 </div>
               </div>
             </button>
@@ -242,7 +242,7 @@ export function BuilderPanel({
                   Selected common and characteristic taxa
                 </div>
                 <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                  Create a shorter guide focused on selected taxa. Less common species may be omitted.
+                  A shorter guide to common and characteristic species; rarer taxa may be omitted.
                 </div>
               </div>
             </button>
@@ -270,7 +270,7 @@ export function BuilderPanel({
                     Subgenera, sections, and species groups
                   </div>
                   <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                    Organize diverse genera into groups before distinguishing individual species.
+                    Organizes large genera into groups before separating individual species.
                   </div>
                 </div>
               </button>
@@ -288,7 +288,7 @@ export function BuilderPanel({
           {/* Material State: Fresh vs Herbarium (mutually exclusive) */}
           <div className="mb-3" data-testid="guide-material-condition-group">
             <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 block">
-              Material state: Fresh vs Herbarium
+              Material type
             </span>
             <div className="grid grid-cols-2 gap-2">
               {MATERIAL_PRESET_FILTERS.map((preset) => {

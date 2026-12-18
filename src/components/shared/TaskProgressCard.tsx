@@ -91,7 +91,7 @@ export function TaskProgressCard({
           <p className="text-slate-300 text-sm leading-relaxed">{activeStage}</p>
         )}
         <div className="text-xs text-slate-400 font-mono tabular-nums pt-1">
-          Elapsed {formatElapsed(elapsedSeconds)} · Thorough botanical synthesis typically takes 25–55s
+          {formatElapsed(elapsedSeconds)} elapsed · Usually takes 25–55 seconds
         </div>
       </div>
 
@@ -102,7 +102,7 @@ export function TaskProgressCard({
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
         >
           <X size={14} />
-          <span>Cancel request</span>
+          <span>Cancel</span>
         </button>
       )}
     </div>

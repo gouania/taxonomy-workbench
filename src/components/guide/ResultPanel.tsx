@@ -47,9 +47,9 @@ export function ResultPanel({ status, markdown, sources = [], provenance, onCanc
         <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-6">
           <FileText size={32} className="text-slate-600" />
         </div>
-        <h3 className="text-xl font-semibold text-white mb-2">Ready to Generate</h3>
+        <h3 className="text-xl font-semibold text-white mb-2">Ready to build your guide</h3>
         <p className="text-slate-400 max-w-md">
-          Enter a description of the taxonomic group or identification key you need, and the app will build a detailed guide.
+          Describe the plant group and region, or paste your own taxon descriptions to create a custom guide and key.
         </p>
       </div>
     );
@@ -60,9 +60,9 @@ export function ResultPanel({ status, markdown, sources = [], provenance, onCanc
       <TaskProgressCard
         title="Building your guide…"
         stages={[
-          'Searching botanical references for your requested group and locality…',
-          'Drafting diagnostic morphology and dichotomous key leads…',
-          'Formatting the completed guide and collecting supporting web references…',
+          'Checking regional floras and references',
+          'Writing species notes and dichotomous key',
+          'Formatting the guide and collecting references',
         ]}
         onCancel={onCancel}
         testId="custom-guide-loading"

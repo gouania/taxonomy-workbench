@@ -5,6 +5,8 @@ import {
   GroundingSource,
   KeyValidationReport,
 } from '../../types';
+import { formatModelDisplayName } from '../../constants';
+import { getActiveRuntimeModel } from '../../services/geminiService';
 import { buildSourceProvenance } from '../../utils/guideValidation';
 
 interface GuidePrintViewProps {
@@ -226,7 +228,7 @@ export function GuidePrintView({
       </section>
 
       <footer className="border-t border-gray-400 pt-2 text-[10px] text-gray-700">
-        Taxonomy Workbench • Content generated using Gemini 4 Hydrogen • Structural completeness
+        Taxonomy Workbench • Content generated using {formatModelDisplayName(getActiveRuntimeModel())} • Structural completeness
         does not guarantee botanical accuracy; verify critical identifications against primary
         literature and herbarium specimens.
       </footer>

@@ -310,7 +310,6 @@ export function LocalityDashboard({
                   <BookOpen size={14} className="text-cyan-400" />
                   <span>Build a guide for {place.displayName}</span>
                 </label>
-                <span className="text-[11px] text-slate-400">Primary workflow</span>
               </div>
 
               <form onSubmit={handleBuildGuideSubmit} className="flex flex-col sm:flex-row gap-2">
@@ -424,7 +423,7 @@ export function LocalityDashboard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-display text-xl font-bold text-white">Botanical overview</h3>
           <span className="text-xs text-slate-500">
-            Regional summary — habitat and plant composition vary locally
+            Regional overview — local habitats and species vary.
           </span>
         </div>
 
@@ -624,7 +623,7 @@ export function LocalityDashboard({
               Recent iNaturalist observations
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              Actual Research Grade plant records retrieved from iNaturalist •{' '}
+              Research Grade iNaturalist records •{' '}
               <span className="text-cyan-300 font-medium">{filterSummary.badgeLabel}</span>
             </p>
           </div>
@@ -646,14 +645,14 @@ export function LocalityDashboard({
           <div className="py-10 flex flex-col items-center justify-center space-y-2 text-slate-400">
             <Loader2 size={22} className="animate-spin text-cyan-500" />
             <span className="text-xs font-mono">
-              Fetching Research Grade iNaturalist observations...
+              Loading recent iNaturalist observations…
             </span>
           </div>
         ) : observations.length > 0 ? (
           <div className="space-y-3">
             {observations.length <= 2 && (
               <p className="text-xs text-amber-300/90">
-                Sparse recent Research Grade observations with photos were found under this geographic filter ({filterSummary.badgeLabel}).
+                Only a few recent Research Grade photos were found for this area ({filterSummary.badgeLabel}).
               </p>
             )}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -732,7 +731,7 @@ export function LocalityDashboard({
         ) : (
           <div className="py-6 text-center space-y-2 text-xs text-slate-400">
             <p>
-              No recent Research Grade observations with photos were found on iNaturalist for this filter ({filterSummary.badgeLabel}).
+              No recent Research Grade photos were found on iNaturalist for this area ({filterSummary.badgeLabel}).
             </p>
             {place.providerPlaceId && place.coordinates && !forcePointFallback && (
               <button

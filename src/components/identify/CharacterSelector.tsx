@@ -248,9 +248,9 @@ export function CharacterSelector({ selected, suggested, onToggle }: CharacterSe
       {/* No Results Message */}
       {filteredGroups.length === 0 && (
         <div className="bg-slate-900/40 border border-slate-800/60 rounded-2xl p-8 text-center">
-          <p className="text-slate-300 text-base font-medium mb-1">No botanical characters matched your filter</p>
+          <p className="text-slate-300 text-base font-medium mb-1">No matching characters</p>
           <p className="text-slate-500 text-xs mb-4">
-            Try searching a simpler anatomical organ or state (e.g. &ldquo;opposite&rdquo;, &ldquo;stipule&rdquo;, &ldquo;spine&rdquo;).
+            Try searching by organ or feature (e.g., &ldquo;opposite&rdquo;, &ldquo;stipule&rdquo;, &ldquo;spine&rdquo;).
           </p>
           <button
             onClick={() => {

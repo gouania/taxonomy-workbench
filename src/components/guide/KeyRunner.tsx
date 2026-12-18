@@ -65,7 +65,7 @@ export function KeyRunner({
   const [traversalError, setTraversalError] = useState<string | null>(null);
   const [uncertaintyMode, setUncertaintyMode] = useState<'cannot_observe' | 'neither_fits' | null>(null);
   const [history, setHistory] = useState<HistoryStep[]>([]);
-  const [viewMode, setViewMode] = useState<'runner' | 'list'>('runner');
+  const [viewMode, setViewMode] = useState<'list' | 'runner'>('list');
 
   // Find the current couplet
   const currentCouplet = useMemo(() => {
@@ -122,7 +122,7 @@ export function KeyRunner({
         setActiveCoupletId(null);
         setTerminalTaxon(null);
         setTraversalError(
-          `Cycle detected: Couplet ${activeCoupletId}${choice} loops back to Couplet "${nextId}". Traversal halted safely.`
+          `Key loop: Couplet ${activeCoupletId}${choice} points back to Couplet "${nextId}". Step back or switch to Complete Couplet List.`
         );
         return;
       }
@@ -184,19 +184,10 @@ export function KeyRunner({
       <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-3 print:hidden">
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setViewMode('runner')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              viewMode === 'runner'
-                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/40'
-                : 'bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
-            }`}
-          >
-            <Compass size={14} />
-            <span>Interactive Key Runner</span>
-          </button>
-          <button
+            type="button"
+            aria-pressed={viewMode === 'list'}
             onClick={() => setViewMode('list')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
               viewMode === 'list'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/40'
                 : 'bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
@@ -204,6 +195,19 @@ export function KeyRunner({
           >
             <ListTree size={14} />
             <span>Complete Couplet List</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={viewMode === 'runner'}
+            onClick={() => setViewMode('runner')}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              viewMode === 'runner'
+                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/40'
+                : 'bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
+            }`}
+          >
+            <Compass size={14} />
+            <span>Interactive Key Runner</span>
           </button>
         </div>
 
@@ -304,7 +308,7 @@ export function KeyRunner({
                       Couplet {currentCouplet.couplet_id}
                     </h4>
                     <p className="text-xs text-slate-400">
-                      Choose the lead that best matches your field specimen:
+                      Choose the description that best fits your plant:
                     </p>
                   </div>
                 </div>
@@ -385,7 +389,7 @@ export function KeyRunner({
               {/* Uncertainty in the field: 'Cannot observe' and 'Neither fits' */}
               <div className="pt-3 border-t border-slate-800 space-y-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-slate-400 font-medium">Uncertainty options:</span>
+                  <span className="text-slate-400 font-medium">Not sure?</span>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
@@ -489,7 +493,7 @@ export function KeyRunner({
                     </div>
 
                     <p className="text-[11px] text-slate-400 leading-relaxed">
-                      If this organ is missing on your specimen, compare the remaining taxa above using alternative characters, or inspect downstream leads in Complete Couplet List.
+                      If you can’t check this feature, compare the remaining candidates using other traits or browse Complete Couplet List.
                     </p>
                   </div>
                 )}
@@ -497,7 +501,7 @@ export function KeyRunner({
                 {uncertaintyMode === 'neither_fits' && (
                   <div className="p-3.5 rounded-xl bg-slate-950/80 border border-amber-800/50 text-slate-300 leading-relaxed space-y-2">
                     <p>
-                      If neither lead fits: (1) re-check fine characters (trichomes, glands, leaf attachment) with a 10x hand lens; (2) consider juvenile morphology, hybrids, or an unkeyed congener; (3) step back one couplet or compare the remaining taxa directly.
+                      If neither description fits, re-check fine features (hairs, glands, leaf bases) with a 10× hand lens, consider juvenile growth, hybrids, or an unlisted species, or step back one couplet.
                     </p>
                     {onCompareTaxa && branchPreview && branchPreview.combinedTaxa.length >= 2 && (
                       <button
@@ -545,7 +549,7 @@ export function KeyRunner({
             <div className="p-5 rounded-2xl bg-rose-950/30 border border-rose-800/60 text-rose-100 space-y-3">
               <div className="flex items-center gap-2 font-semibold text-rose-300">
                 <AlertTriangle size={18} />
-                <span>Key Traversal Halted</span>
+                <span>Key stopped</span>
               </div>
               <p className="text-xs text-rose-200 leading-relaxed">{traversalError}</p>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -665,7 +669,7 @@ export function KeyRunner({
               ) : (
                 <div className="space-y-4">
                   <p className="text-sm text-slate-300">
-                    Your sequence of diagnostic decisions matches{' '}
+                    Your choices lead to{' '}
                     <strong className="text-cyan-300 italic font-serif">{terminalTaxon}</strong>.
                   </p>
                   {onNavigate && (

@@ -43,7 +43,7 @@ This document defines persistent scientific, engineering, and governance rules f
 ## 5. Repository Quick Reference
 
 - **Frontend entry & routing:** `src/App.tsx` (6 mounted modules: `guide`, `identify`, `profiles`, `localities`, `authorities`, `quiz`).
-- **Backend & Gemini RPC:** `server.ts` (`POST /api/gemini`), `server/gemini.ts` (12 actions, `gemini-4-hydrogen` default).
+- **Backend & Gemini RPC:** `server.ts` (`POST /api/gemini`), `server/gemini.ts` (12 actions, `gemini-helium` default).
 - **Validation & provenance:** `src/utils/guideValidation.ts`, `src/utils/identifyEvidence.ts`, `src/utils/placeUtils.ts`.
 - **Client services:** `src/services/geminiService.ts`, `src/services/inaturalistService.ts`, `src/services/cacheService.ts`, `src/services/historyFavoritesService.ts`.
 - **Tests:** `tests/identify.test.ts`, `tests/places.test.ts`, `tests/reliability.test.ts` (Node built-in test runner via `tsx --test`).
